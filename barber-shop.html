@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Corner Chair Barbers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F1F4F7;--surface:#E3E9EF;--ink:#16233A;--muted:#4A5A72;--red:#B3262E;--blue:#1F4E8C;--line:#C3CDD9;--on-red:#fff;
+  color-scheme:light;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101A2B;--surface:#18253B;--ink:#EAF0F7;--muted:#9FB0C6;--red:#E0545B;--blue:#6FA3E6;--line:#2B3C57;--on-red:#101A2B;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101A2B;--surface:#18253B;--ink:#EAF0F7;--muted:#9FB0C6;--red:#E0545B;--blue:#6FA3E6;--line:#2B3C57;--on-red:#101A2B;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Karla,system-ui,sans-serif}
+h1,h2,h3{font-family:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;font-weight:900;line-height:.95;margin:0;letter-spacing:.01em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;font-size:1.5rem;text-decoration:none}
+nav a{margin-left:22px;text-decoration:none;font-weight:600}
+nav a:hover{color:var(--red)}
+.btn{display:inline-block;background:var(--red);color:var(--on-red);font:600 1rem Karla,sans-serif;padding:14px 26px;border:0;border-radius:4px;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}
+.hero{display:grid;grid-template-columns:1fr 150px;gap:40px;align-items:stretch;padding:40px 0 80px}
+.hero h1{font-size:clamp(3.6rem,13vw,9rem);text-transform:uppercase}
+.hero p{max-width:34ch;font-size:1.2rem;color:var(--muted);margin:24px 0 32px}
+.pole{border:4px solid var(--ink);border-radius:75px;min-height:320px;background:repeating-linear-gradient(-45deg,var(--red) 0 22px,var(--bg) 22px 44px,var(--blue) 44px 66px,var(--bg) 66px 88px);background-size:100% 124px;animation:spin 3s linear infinite}
+@keyframes spin{to{background-position:0 124px}}
+@media (prefers-reduced-motion:reduce){.pole{animation:none}html{scroll-behavior:auto}}
+section{padding:72px 0;border-top:2px solid var(--line)}
+section h2{font-size:clamp(2.4rem,6vw,3.6rem);margin-bottom:32px}
+.menu{list-style:none;margin:0;padding:0;max-width:640px}
+.menu li{display:flex;align-items:baseline;gap:10px;padding:10px 0}
+.menu .dots{flex:1;border-bottom:2px dotted var(--line)}
+.menu b{font-weight:600}
+.menu small{display:block;color:var(--muted);font-size:.9rem}
+.price{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:700;font-size:1.6rem}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.team div{background:var(--surface);padding:24px;border-left:6px solid var(--red)}
+.team div:nth-child(2){border-color:var(--blue)}
+.team h3{font-size:2rem;margin-bottom:8px}
+.team p{margin:0;color:var(--muted)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+table{border-collapse:collapse;width:100%}
+td{padding:8px 0;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;font-weight:600}
+form{display:grid;gap:18px;max-width:520px}
+label,legend{font-weight:600;display:block;margin-bottom:6px}
+fieldset{border:0;padding:0;margin:0}
+select,input[type=text],input[type=date]{width:100%;font:inherit;padding:12px;background:var(--surface);color:var(--ink);border:2px solid var(--line);border-radius:4px}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slots input{position:absolute;opacity:0}
+.slots label{margin:0;padding:8px 14px;border:2px solid var(--line);border-radius:4px;cursor:pointer;font-weight:400}
+.slots input:checked+label{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.slots input:focus-visible+label{outline:3px solid var(--blue);outline-offset:2px}
+#ok{display:none;background:var(--surface);border-left:6px solid var(--blue);padding:18px 22px;max-width:520px}
+footer{padding:32px 0 48px;color:var(--muted);border-top:2px solid var(--line)}
+@media (max-width:720px){.hero{grid-template-columns:1fr 70px;gap:20px}.pole{border-radius:35px;min-height:200px}.split{grid-template-columns:1fr;gap:40px}nav a:not(.btn){display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="#top">Corner Chair Barbers</a>
+    <nav><a href="#services">Services</a><a href="#team">Barbers</a><a href="#visit">Visit</a><a class="btn" href="#book">Book a chair</a></nav>
+  </header>
+
+  <div class="hero" id="top">
+    <div>
+      <h1>Sharp cuts.<br>No fuss.</h1>
+      <p>A neighbourhood barber shop. Walk in or book ahead, and leave looking like yourself, only better.</p>
+      <a class="btn" href="#book">Book a chair</a>
+    </div>
+    <div class="pole" role="img" aria-label="Spinning barber pole"></div>
+  </div>
+
+  <section id="services">
+    <h2>Services</h2>
+    <ul class="menu">
+      <li><span><b>Classic haircut</b><small>Scissors or clippers, finished with a neck shave</small></span><span class="dots"></span><span class="price">$38</span></li>
+      <li><span><b>Skin fade</b><small>Blended by hand, styled to suit</small></span><span class="dots"></span><span class="price">$45</span></li>
+      <li><span><b>Beard trim</b><small>Shaped, lined and tidied with a hot towel</small></span><span class="dots"></span><span class="price">$25</span></li>
+      <li><span><b>Hot towel shave</b><small>Straight razor, 30 minutes</small></span><span class="dots"></span><span class="price">$40</span></li>
+      <li><span><b>Cut and beard</b><small>The full tidy-up</small></span><span class="dots"></span><span class="price">$60</span></li>
+      <li><span><b>Kids’ cut (under 12)</b></span><span class="dots"></span><span class="price">$28</span></li>
+    </ul>
+  </section>
+
+  <section id="team">
+    <h2>Your barbers</h2>
+    <div class="team">
+      <div><h3>Danny</h3><p>Owner. 18 years behind the chair. Classic cuts and straight razor shaves.</p></div>
+      <div><h3>Priya</h3><p>Fades and textured crops. Books out fast on Saturdays.</p></div>
+      <div><h3>Marcus</h3><p>Beard work and longer styles. Always up for a chat about the footy.</p></div>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="split">
+      <div>
+        <h2>Opening hours</h2>
+        <table>
+          <tr><td>Monday</td><td>Closed</td></tr>
+          <tr><td>Tuesday to Friday</td><td>9am to 6pm</td></tr>
+          <tr><td>Saturday</td><td>8am to 4pm</td></tr>
+          <tr><td>Sunday</td><td>10am to 3pm</td></tr>
+        </table>
+      </div>
+      <div>
+        <h2>Find us</h2>
+        <p>123 Main Street<br>Your Suburb<br>(00) 0000 0000<br>hello@cornerchair.example</p>
+        <p>Walk-ins welcome, but booked clients go first.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="book">
+    <h2>Book a chair</h2>
+    <form id="f">
+      <div><label for="n">Your name</label><input type="text" id="n" required autocomplete="name"></div>
+      <div><label for="s">Service</label>
+        <select id="s"><option>Classic haircut</option><option>Skin fade</option><option>Beard trim</option><option>Hot towel shave</option><option>Cut and beard</option><option>Kids’ cut</option></select></div>
+      <div><label for="d">Day</label><input type="date" id="d" required></div>
+      <fieldset><legend>Time</legend>
+        <div class="slots" id="t"></div></fieldset>
+      <button class="btn" type="submit">Request booking</button>
+    </form>
+    <div id="ok" role="status"></div>
+  </section>
+
+  <footer>© Corner Chair Barbers. Cash and card accepted.</footer>
+</div>
+
+<script>
+(function(){
+  var times=["9:00","10:00","11:00","12:00","1:00","2:00","3:00","4:00","5:00"];
+  var box=document.getElementById("t");
+  times.forEach(function(t,i){
+    var id="t"+i;
+    box.insertAdjacentHTML("beforeend",'<input type="radio" name="time" id="'+id+'" value="'+t+'"'+(i===0?" checked":"")+'><label for="'+id+'">'+t+'</label>');
+  });
+  var d=document.getElementById("d");
+  d.min=new Date().toISOString().slice(0,10);
+  document.getElementById("f").addEventListener("submit",function(e){
+    e.preventDefault();
+    var name=document.getElementById("n").value.trim();
+    var svc=document.getElementById("s").value;
+    var time=document.querySelector("input[name=time]:checked").value;
+    var ok=document.getElementById("ok");
+    ok.textContent="Thanks "+name+". We’ve noted a "+svc+" on "+d.value+" at "+time+". We’ll confirm by text shortly.";
+    ok.style.display="block";
+    ok.scrollIntoView({behavior:"smooth",block:"nearest"});
+  });
+})();
+</script>
+</body>
+</html>
